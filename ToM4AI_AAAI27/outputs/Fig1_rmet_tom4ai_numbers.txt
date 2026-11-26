@@ -1,0 +1,21 @@
+Recomputed from <project root>/Results/RMET_Results_20260912.csv
+md5 36371d4361182db76aa78fdd10dfe291
+
+OK       Models                                         computed    21.0000   reported 21
+OK       Calls after exclusions                         computed  7560.0000   reported 7560
+OK       Calls with a scored answer                     computed  7552.0000   reported 7552
+OK       Mean accuracy (%)                              computed    74.1667   reported 74
+OK       Mean score (of 36)                             computed    26.7000   reported 26.7
+OK       SD of scores across models                     computed     3.6806   reported 3.7
+OK       Accuracy without definitions (%)               computed    74.2063   reported 74.2
+OK       Accuracy with definitions (%)                  computed    74.1270   reported 74.1
+OK       Answer change without definitions (%)          computed    11.2434   reported 11.2
+OK       Answer change with definitions (%)             computed    14.4180   reported 14.4
+OK       Least answer change (%): Claude Opus 4.6       computed     1.3889   reported 1.4
+OK       Most answer change (%): GPT-5                  computed    33.3333   reported 33.3
+OK       OpenAI mean answer change (%)                  computed    22.9167   reported 22.9
+OK       Anthropic mean answer change (%)               computed     5.8081   reported 5.8
+OK       Spearman rho, accuracy vs answer change        computed     0.0470   reported 0.05
+OK       Items failing the retention rule               computed    11.0000   reported 11
+OK         ... with target share below .50              computed     6.0000   reported 6
+OK       Least and most changeable models within 1 item 0.80 and 0.30 items from the adult mean

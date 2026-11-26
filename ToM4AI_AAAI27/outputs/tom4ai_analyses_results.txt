@@ -1,0 +1,29 @@
+Exploratory analyses for the ToM4AI extended abstract (not in the HSSC manuscript)
+Raw file: <project root>/Results/RMET_Results_20260912.csv
+md5: 36371d4361182db76aa78fdd10dfe291
+Permutations per test: 20000  seed: 20261118
+
+A1  Run-level accuracy: spread between a model's best and worst run 1.4 to 8.3 points (median 2.8).
+    Models with runs on both sides of the adult mean (72.8%): 2 of 21 (gpt-5, gpt-5.4).
+    Agreement of model rankings between runs: mean Kendall tau-b 0.86 (range 0.81 to 0.93; 10 pairs of runs).
+A2  Any change across five requests: 1.4% to 33.3% of items; two-request disagreement: 0.6% to 16.8% of answer pairs.
+    The two measures rank models alike: Spearman rho = 0.98.
+A3  Accuracy vs answer change, all 21 models: rho = 0.05 (permutation P = .840).
+    Within Anthropic (n = 11): rho = 0.32 (permutation P = .322).
+    Within OpenAI (n = 8): rho = -0.83 (permutation P = .014).
+    Within the GPT-5 models only (n = 6; GPT-4o and GPT-4.1 excluded): rho = -0.68 (permutation P = .156).
+A4  Answer change, OpenAI (n = 8) vs Anthropic (n = 11): 22.9% vs 5.8%, difference 17.1 points (permutation P = 1.0e-04).
+A5  Items, all models (partly coupled by construction): accuracy vs answer-change rate rho = -0.78 (permutation P = 5.0e-05).
+    Using Anthropic models only (also coupled): rho = -0.68.
+    Using OpenAI models only (also coupled): rho = -0.87.
+    Decoupled: Anthropic item accuracy vs OpenAI answer change: rho = -0.43 (permutation P = .008).
+    Decoupled: OpenAI item accuracy vs Anthropic answer change: rho = -0.07 (permutation P = .667).
+    Items failing the retention rule (11) vs the other 25 (partly coupled): answer change in 21.4% vs 9.0% of model-condition cells (permutation P = 5.0e-05).
+    Error stability per cell: 474 cells had any wrong answer; 59.1% gave the same wrong word in every request (Anthropic 77.1%, OpenAI 33.7%).
+    Per answer (weights stable cells by their 4-5 wrong answers): 1952 wrong answers; 71.7% from such cells.
+A6  Anthropic models only: 9 items fail (8 also fail with all models).
+A6  OpenAI models only: 10 items fail (8 also fail with all models).
+    Items failing with both developers' models separately: 5.
+    without definitions only: 10 items fail.
+    With definitions only: 13 items fail.
+    Leaving out one model at a time: 10 to 12 items fail.

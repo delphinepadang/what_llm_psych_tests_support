@@ -24,7 +24,7 @@ Data,Methods 2.3,RMET models,21,21,21,✅
 3.2 Robustness,SI Notes / Table S4,"Without 2, 4, 8: P",2.0e-05,2.0e-05,1.97036e-5,✅
 3.2 Robustness,SI Notes,"Without 2, 4, 8: dz",1.00,1.00,1.00124,✅
 3.2 Robustness,SI Notes / Table S4,"Without 2, 4, 8: Wilcoxon V",358,358,358,✅
-3.2 Robustness,SI Notes / Table S4,"Without 2, 4, 8: Wilcoxon P (corrected; earlier draft 5.5e-6)",5.3e-06,5.3e-06,5.26011e-6,✅
+3.2 Robustness,SI Notes / Table S4,"Without 2, 4, 8: Wilcoxon P (corrected; earlier drafts 5.5e-6, 5.3e-6)",5.2e-06,5.2e-06,5.24521e-6,✅
 3.2 Robustness,SI Notes / Table S4,"Without 2, 3, 4, 8: mean difference",0.21,0.21,0.208449,✅
 3.2 Robustness,SI Notes,"Without 2, 3, 4, 8: 95% CI lower",0.10,0.10,0.103317,✅
 3.2 Robustness,SI Notes,"Without 2, 3, 4, 8: 95% CI upper",0.31,0.31,0.31358,✅

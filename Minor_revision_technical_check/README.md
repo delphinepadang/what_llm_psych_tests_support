@@ -47,11 +47,13 @@ minute, mostly for the bootstrap.
 
 ## Two notes from the rerun
 
-1. **Wilcoxon P without items 2, 4 and 8.** The round-2 draft of the SI gave
-   5.5 × 10⁻⁶, from a routine that ignores tied ranks. The exact value that
-   allows for ties is **5.3 × 10⁻⁶**. Use 5.3 × 10⁻⁶ in the SI Notes and in
-   Table S4. The main text is unaffected: for all 16 items both methods give
-   1.5 × 10⁻⁷.
+1. **Wilcoxon P without items 2, 4 and 8.** Earlier drafts of the SI gave
+   5.5 × 10⁻⁶ (from a routine that ignores tied ranks) and then 5.3 × 10⁻⁶
+   (ties allowed, but two of the six tied pairs were hidden by floating-point
+   error). With differences rounded to 10 decimal places before ranking, as in
+   `tie_round()` of the main analysis script, the exact value is
+   **5.2 × 10⁻⁶**. Use 5.2 × 10⁻⁶ in the SI Notes and in Table S4. The main
+   text is unaffected: for all 16 items every method gives 1.5 × 10⁻⁷.
 2. **Bootstrap limits.** The 13% to 30% interval comes from the original
    script (12.99 to 30.06, from 2,000 resamples). With 2,000 resamples the
    upper limit moves between about 29.4 and 30.1 depending on the random

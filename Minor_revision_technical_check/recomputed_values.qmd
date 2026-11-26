@@ -123,10 +123,14 @@ developer_of <- function(m) {
 }
 
 # Exact two-sided Wilcoxon signed-rank test that allows tied |differences|.
-# (R's wilcox.test() cannot give an exact P value with ties and switches to a
-# normal approximation.) Ranks are doubled so midranks become integers, and
-# the null distribution of the signed-rank sum is built by convolution.
+# Ranks are doubled so midranks become integers, and the null distribution of
+# the signed-rank sum is built by convolution. Model means are ratios of whole
+# numbers, so two differences can be equal in exact arithmetic but differ in
+# the 16th decimal place in floating point. Differences are therefore rounded
+# to 10 decimal places before ranking, as tie_round() does in
+# 02_statistical_analysis.R, so that every tie is detected.
 exact_signed_rank <- function(d) {
+  d  <- round(d, 10)
   d  <- d[d != 0]
   r  <- rank(abs(d))
   r2 <- as.integer(round(2 * r))
@@ -270,16 +274,21 @@ with(L_all, {
 show_checks(sec)
 ```
 
-R's built-in `wilcox.test()` gives the same V. Because some |differences| are
-tied, it cannot give an exact P value and switches to a normal approximation
-(P = `r signif(suppressWarnings(wilcox.test(L_all$mm$zh, L_all$mm$en, paired = TRUE))$p.value, 2)`).
-The exact P value above handles the ties directly.
+R's built-in `wilcox.test()` gives the same V. Some |differences| are tied
+(`r sum(duplicated(round(abs(L_all$mm$diff), 10)))` tied values among the 27).
+In this R session `wilcox.test()` returned
+P = `r signif(suppressWarnings(wilcox.test(L_all$mm$zh, L_all$mm$en, paired = TRUE))$p.value, 2)`;
+R versions that cannot compute an exact P value with ties switch to a normal
+approximation, which is much less precise in the tail with 27 models. The exact
+P value above handles the ties directly.
 
-**Correction for the Supplementary Information.** The round-2 draft of the SI
-Notes and Table S4 gave P = 5.5 × 10⁻⁶ for the Wilcoxon test without items 2,
-4 and 8. That value came from a routine that ignores tied ranks. The exact value
-that allows for ties is **5.3 × 10⁻⁶** (next section). For all 16 items both
-methods give 1.5 × 10⁻⁷, so the main text is unaffected.
+**Correction for the Supplementary Information.** Earlier drafts of the SI
+Notes and Table S4 gave P = 5.5 × 10⁻⁶ and then 5.3 × 10⁻⁶ for the Wilcoxon
+test without items 2, 4 and 8. The first value ignored tied ranks. The second
+allowed for ties but compared differences in floating point, which hid two of
+the six tied pairs. With every tie detected, the exact value is
+**5.2 × 10⁻⁶** (next section). For all 16 items every method gives
+1.5 × 10⁻⁷, so the main text is unaffected.
 
 ## Section 3.2: robustness checks
 
@@ -317,7 +326,7 @@ check(sec, "SI Notes / Table S4", "Without 2, 4, 8: t(26)", 5.20, L_248$t, digit
 check(sec, "SI Notes / Table S4", "Without 2, 4, 8: P", 2.0e-5, L_248$p, sig = 2)
 check(sec, "SI Notes", "Without 2, 4, 8: dz", 1.00, L_248$dz, digits = 2)
 check(sec, "SI Notes / Table S4", "Without 2, 4, 8: Wilcoxon V", 358, L_248$V, digits = 0)
-check(sec, "SI Notes / Table S4", "Without 2, 4, 8: Wilcoxon P (corrected; earlier draft 5.5e-6)", 5.3e-6, L_248$p_w, sig = 2)
+check(sec, "SI Notes / Table S4", "Without 2, 4, 8: Wilcoxon P (corrected; earlier drafts 5.5e-6, 5.3e-6)", 5.2e-6, L_248$p_w, sig = 2)
 check(sec, "SI Notes / Table S4", "Without 2, 3, 4, 8: mean difference", 0.21, L_2348$diff, digits = 2)
 check(sec, "SI Notes", "Without 2, 3, 4, 8: 95% CI lower", 0.10, L_2348$ci[1], digits = 2)
 check(sec, "SI Notes", "Without 2, 3, 4, 8: 95% CI upper", 0.31, L_2348$ci[2], digits = 2)

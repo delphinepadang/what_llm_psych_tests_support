@@ -1,0 +1,18 @@
+Items failing the retention rule: [2, 8, 10, 13, 17, 19, 20, 25, 27, 33, 35]
+Items on which one foil drew more answers than the target: 3
+  item 35: target 0.090, top foil 0.586
+  item 2: target 0.414, top foil 0.457
+  item 10: target 0.443, top foil 0.467
+Developer accuracy on each failing item (Anthropic vs OpenAI; mean over models, conditions, requests):
+  item 8: Anthropic 0.727, OpenAI 0.025, gap 0.702
+  item 33: Anthropic 0.300, OpenAI 1.000, gap 0.700
+  item 10: Anthropic 0.655, OpenAI 0.138, gap 0.517
+  item 17: Anthropic 0.409, OpenAI 0.900, gap 0.491
+  item 25: Anthropic 0.845, OpenAI 0.388, gap 0.458
+  item 20: Anthropic 0.727, OpenAI 0.300, gap 0.427
+  item 27: Anthropic 0.318, OpenAI 0.725, gap 0.407
+  item 2: Anthropic 0.491, OpenAI 0.163, gap 0.328
+  item 13: Anthropic 0.527, OpenAI 0.825, gap 0.298
+  item 35: Anthropic 0.091, OpenAI 0.113, gap 0.022
+  item 19: Anthropic 0.364, OpenAI 0.362, gap 0.001
+Failing items with a developer accuracy gap above 40 points: 7 of 11 -> [8, 10, 17, 20, 25, 27, 33]

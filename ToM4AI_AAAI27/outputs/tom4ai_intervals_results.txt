@@ -1,0 +1,4 @@
+Models: 21 (excluded: databricks-claude-sonnet-4); seed 20261126; 2000 bootstrap resamples of models
+S1  Stable errors: 0.591 of 474 cells with a wrong answer (check: .591); 95% CI 0.483 to 0.703
+S2  Shared wrong words, all pairs: 0.581 (check: .58); 95% CI 0.518 to 0.649
+    Same developer 0.668 (check: .67), different developers 0.518 (check: .52); difference 0.150, 95% CI 0.038 to 0.253
