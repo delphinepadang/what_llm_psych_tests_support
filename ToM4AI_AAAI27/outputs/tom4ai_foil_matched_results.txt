@@ -1,0 +1,2 @@
+Models: 21; seed 20261201; 2000 permutations of developer labels; 2000 bootstrap resamples of units
+F1  Item-matched same- minus different-developer agreement on wrong words: 0.167 over 51 item-condition units; 95% CI (units) 0.073 to 0.260; one-sided permutation P = 0.0005

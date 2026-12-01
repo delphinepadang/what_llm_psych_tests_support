@@ -211,9 +211,9 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
     theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
           panel.grid.major.y = element_line(colour = "#E5E8EC", linewidth = 0.3),
           axis.line = element_line(colour = "#C6CCD3", linewidth = 0.3),
-          strip.text = element_text(colour = "#20272D", size = 6.6, hjust = 0), panel.spacing.y = unit(6, "pt"),
-          axis.text = element_text(colour = "#59616B", size = 6.8), axis.title = element_text(colour = "#20272D", size = 7),
-          legend.text = element_text(colour = "#59616B", size = 6.8), legend.key.size = unit(7, "pt"),
+          strip.text = element_text(colour = "#20272D", size = 7, hjust = 0), panel.spacing.y = unit(6, "pt"),
+          axis.text = element_text(colour = "#59616B", size = 7), axis.title = element_text(colour = "#20272D", size = 7),
+          legend.text = element_text(colour = "#59616B", size = 7), legend.key.size = unit(7, "pt"),
           legend.position = "bottom", legend.margin = margin(0, 0, 0, 0),
           legend.background = element_blank(), plot.margin = margin(3, 5, 2, 2))
   is_mac <- Sys.info()[["sysname"]] == "Darwin"

@@ -15,7 +15,7 @@
 # Baron-Cohen et al., 2001, Table 3) and the item-retention rule on p. 244.
 #
 # Outputs (in the output folder):
-#   Fig1_rmet_tom4ai.png   600 dpi, 3.3 x 1.9 in (one AAAI column): insert this one in Word
+#   Fig1_rmet_tom4ai.png   600 dpi, 2.904 x 1.672 in, inserted in Word at 100% (text >= 7 pt)
 #   Fig1_rmet_tom4ai.pdf   vector copy for viewing. Do not embed it in the submission: the
 #                          rho and plus-minus signs are stored as a CID font, which the AAAI
 #                          template asks authors to avoid inside embedded graphics
@@ -29,8 +29,8 @@ if (!isTRUE(l10n_info()[["UTF-8"]])) for (loc in c("C.UTF-8", "en_US.UTF-8", "en
 
 # ---- Settings -------------------------------------------------------------------
 FONT       <- "Arial"   # the manuscript figures use Arial
-WIDTH_IN   <- 3.3       # one AAAI column (3.3125 in)
-HEIGHT_IN  <- 1.9
+WIDTH_IN   <- 2.904     # size as placed in the paper (no scaling in Word), so all text prints at >= 7 pt
+HEIGHT_IN  <- 1.672
 DPI        <- 600
 SHOW_BAND  <- TRUE      # shade the adult mean +/- 1 SD
 LABEL_EXTREMES <- TRUE  # name the models with the least and most answer change
@@ -209,14 +209,14 @@ if (SHOW_BAND) p <- p + annotate("rect", xmin = band[1], xmax = band[2], ymin = 
 p <- p +
   geom_hline(yintercept = seq(10, 40, 10), colour = GRID, linewidth = 0.3) +  # gridlines drawn over the band
   geom_vline(xintercept = mean_pct, colour = SEC, linewidth = 0.35, linetype = "32") +
-  geom_point(aes(shape = group, fill = group, colour = group), size = 1.7, stroke = 0.45) +
+  geom_point(aes(shape = group, fill = group, colour = group), size = 1.5, stroke = 0.4) +
   scale_shape_manual(values = SHAPE, name = NULL) +
   scale_fill_manual(values = FILL, name = NULL) +
   scale_colour_manual(values = EDGE, name = NULL) +
   scale_x_continuous(limits = c(40, 92), breaks = seq(40, 90, 10), expand = c(0, 0)) +
   scale_y_continuous(limits = c(0, 40), breaks = seq(0, 40, 10), expand = c(0, 0)) +
   labs(x = "Accuracy (% correct)", y = "Items with answer changes (%)") +
-  annotate("text", x = mean_pct - 0.7, y = 39.4, hjust = 1, vjust = 1, family = FONT, size = 6.6 / pt,
+  annotate("text", x = mean_pct - 0.7, y = 39.4, hjust = 1, vjust = 1, family = FONT, size = 7 / pt,
            colour = SEC, lineheight = 0.9,
            label = if (SHOW_BAND) "Adult mean\n\u00b1 1 SD" else "Adult mean") +
   theme_minimal(base_size = 7, base_family = FONT) +
@@ -224,26 +224,26 @@ p <- p +
         axis.line = element_line(colour = AXIS, linewidth = 0.3),
         axis.ticks.x = element_line(colour = AXIS, linewidth = 0.3),
         axis.ticks.length.x = unit(1.5, "pt"),
-        axis.text = element_text(colour = SEC, size = 6.8),
-        axis.title = element_text(colour = INK, size = 7),
-        legend.text = element_text(colour = SEC, size = 6.8),
-        legend.key.size = unit(7, "pt"), legend.spacing.y = unit(0, "pt"),
+        axis.text = element_text(colour = SEC, size = 7),
+        axis.title = element_text(colour = INK, size = 7.2),
+        legend.text = element_text(colour = SEC, size = 7),
+        legend.key.size = unit(6.5, "pt"), legend.spacing.y = unit(0, "pt"),
         legend.background = element_blank(), legend.margin = margin(0, 0, 0, 0),
-        plot.margin = margin(3, 5, 2, 2))
+        plot.margin = margin(5, 5, 2, 2))
 inside <- c(0.012, 0.985)   # legend at top left
 if (utils::packageVersion("ggplot2") >= "3.5.0") {
   p <- p + theme(legend.position = "inside", legend.position.inside = inside, legend.justification = c(0, 1))
 } else {
   p <- p + theme(legend.position = inside, legend.justification = c(0, 1))
 }
-if (SHOW_RHO) p <- p + annotate("text", x = 41, y = 39.4, hjust = 0, vjust = 1, family = FONT, size = 6.6 / pt,
+if (SHOW_RHO) p <- p + annotate("text", x = 41, y = 39.4, hjust = 0, vjust = 1, family = FONT, size = 7 / pt,
   colour = INK, label = sprintf("Spearman's \u03c1 = %s", apa(rho)))
 if (LABEL_EXTREMES) {
   p <- p +
     annotate("text", x = hi$accuracy_pct + 1.3, y = hi$items_changed_pct, label = hi$display, hjust = 0,
-             vjust = 0.5, family = FONT, size = 6.6 / pt, colour = INK) +
+             vjust = 0.5, family = FONT, size = 7 / pt, colour = INK) +
     annotate("text", x = lo$accuracy_pct - 1.3, y = lo$items_changed_pct, label = lo$display, hjust = 1,
-             vjust = 0.5, family = FONT, size = 6.6 / pt, colour = INK)
+             vjust = 0.2, family = FONT, size = 7 / pt, colour = INK)
 }
 
 # ---- Save -------------------------------------------------------------------------------

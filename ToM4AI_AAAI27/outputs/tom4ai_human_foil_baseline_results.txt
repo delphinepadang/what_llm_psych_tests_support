@@ -1,0 +1,6 @@
+Models: 21; erring pairs: 2158 over 66 item-condition units, 33 items
+Coding check (Dodell-Feder modal option != target): none
+H1  Observed shared wrong words: 0.581
+H2  Expected if both models chose wrong words like people (Dodell-Feder, n = 9,267): 0.430 (equal foils: 0.333); mean over items, unweighted: 0.446
+H3  Observed minus human baseline: 0.151; 95% CI (bootstrap over items) 0.062 to 0.239; one-sided bootstrap P (difference <= 0) = 0.0005
+H4  Check with Kidd & Castano (n = 1,112; item 3 excluded): observed 0.576, baseline 0.477
