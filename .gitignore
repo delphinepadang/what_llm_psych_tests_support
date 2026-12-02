@@ -13,3 +13,6 @@ Rplots.pdf
 ~$*
 __pycache__/
 .ipynb_checkpoints/
+
+# Local working copies of manuscripts (contain tracked-change author names)
+Claude outputs/

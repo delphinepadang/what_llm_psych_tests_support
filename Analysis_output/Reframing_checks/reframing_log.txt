@@ -1,7 +1,7 @@
 ==========================================================================================
 MS_AAI_ToM  |  Reframing checks (04_reframing_checks.R)
 Generated : 2026-10-06 16:16:32 AEDT
-Root      : /Users/delphine/Documents/research_projects/AI Bias paper/MS_AAI_ToM
+Root      : .
 Data      : Results/SDO_VSA_Results_20260830.csv
 Borrowed from 02: FILES, SEED, CI_LEVEL, ALPHA, N_RUNS, MAX_API_FAIL, MODEL_LOOKUP, DEVELOPER_LEVELS, make_model_meta, classify_outcome, read_results, SCALE_BOUNDS, REVERSE_KEYS, SUBSCALE_MAP, INSTR_LEVELS, prep_sdo, icc_suite, kripp_alpha, paired_suite, meta_re, meta_summary, TIE_DIGITS, tie_round
 ==========================================================================================
@@ -492,5 +492,5 @@ Table R6.1 (manuscript Table 2). Summary statistics vs answers that changed, by 
 
 ==========================================================================================
 R version: R version 4.6.0 (2026-04-24)
-Outputs  : /Users/delphine/Documents/research_projects/AI Bias paper/MS_AAI_ToM/Analysis_output/Reframing_checks
+Outputs  : ./Analysis_output/Reframing_checks
 ==========================================================================================
