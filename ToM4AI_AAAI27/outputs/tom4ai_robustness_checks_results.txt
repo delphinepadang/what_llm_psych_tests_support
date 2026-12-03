@@ -1,0 +1,32 @@
+Raw file: Results/RMET_Results_20260912.csv; models after exclusions: 21 (excluded: databricks-claude-sonnet-4); scored answers: 7552
+
+R1  Answer change (% of item-condition cells with more than one answer), within platform
+    Azure (8 models): 11.1% (azure-gpt-4o) to 33.3% (azure-gpt-5)
+      azure-gpt-4o 11.1; azure-gpt-4.1 13.9; azure-gpt-5.1 22.2; azure-gpt-5.4 22.2; azure-gpt-5.5 25.0; azure-gpt-5.6-sol 25.0; azure-gpt-5.2 30.6; azure-gpt-5 33.3
+    Databricks (13 models): 1.4% (databricks-claude-opus-4-6) to 16.7% (databricks-llama-4-maverick)
+      databricks-claude-opus-4-6 1.4; databricks-claude-opus-4-5 2.8; databricks-claude-sonnet-4-5 4.2; databricks-claude-sonnet-4-6 4.2; databricks-claude-fable-5-1 5.6; databricks-claude-opus-4-1 5.6; databricks-claude-opus-4-7 5.6; databricks-gemma-3-12b 5.6; databricks-claude-opus-4-8 6.9; databricks-claude-opus-5 8.3; databricks-claude-fable-5 9.7; databricks-claude-haiku-4-5 9.7; databricks-llama-4-maverick 16.7
+
+R2  P(same wrong word | both models erred), by developer and platform (21 models)
+    all: 0.581 (2158 model-pair x item-condition units)
+    same developer: 0.668 (904 model-pair x item-condition units)
+    different developers, same platform: 0.452 (251 model-pair x item-condition units)
+    different developers, different platforms: 0.534 (1003 model-pair x item-condition units)
+    same-platform, different-developer pairs: 23, all on Databricks, each involving Gemma 3 12B or Llama 4 Maverick
+
+R3  Without the Google and Meta models (n = 19); all 21 models in brackets
+    answer change: 1.4% to 33.3% [1.4% to 33.3%]
+    stable errors (all five answers the same wrong word): 55.500% of cells with a wrong answer [59.072%]
+    shared wrong words: 0.614 [0.581]
+    items failing the retention rule: 10 [2, 8, 10, 17, 19, 20, 25, 27, 33, 35] [11 [2, 8, 10, 13, 17, 19, 20, 25, 27, 33, 35]]
+    of the five items failing repeatedly in people (10, 17, 19, 23, 25), failing in models: 4 [4]
+
+R4  Archived administration code against the September raw file
+    notebook: Notebooks/LLM Benchmarks - Images.ipynb
+    columns written by the notebook, in order: ['question_id', 'image', 'options', 'correct_answer', 'definitions_shown', 'model_label', 'model', 'repeat', 'choice', 'is_correct', 'raw_response', 'parse_error', 'timestamp']
+    columns of the raw file, in order:         ['question_id', 'image', 'options', 'correct_answer', 'definitions_shown', 'model_label', 'model', 'repeat', 'choice', 'is_correct', 'raw_response', 'parse_error', 'timestamp']
+    identical: True
+    items, images, word order and key identical (36 items in notebook, 36 in raw file): True
+    error labels in raw file: ['API_ERROR', 'Could not parse a valid option']; all present in notebook: True
+    notebook N_REPEATS: 1 (raw file: 5 repeats)
+    scored requests: 7560; parsable (choice is one of the four words): 7552
+    raw response a JSON object {"choice": ...}: 7552 (6965 bare, 587 in a code fence)

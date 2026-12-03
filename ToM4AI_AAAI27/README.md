@@ -38,6 +38,7 @@ python3 ToM4AI_AAAI27/tom4ai_foil_matched.py        # 5. item-matched developer 
 python3 ToM4AI_AAAI27/tom4ai_human_foil_baseline.py # 6. baseline from human foil choices
 python3 ToM4AI_AAAI27/tom4ai_higgins_overlap.py     # 7. overlap with items that fail in large human samples
 python3 ToM4AI_AAAI27/tom4ai_item_patterns.py       # 8. item examples quoted in the paper
+python3 ToM4AI_AAAI27/tom4ai_robustness_checks.py  # 9. platform, n = 19 and administration-code checks (Appendices A and B)
 ```
 
 Both R scripts accept `--project-root PATH` and `--output-dir PATH`. The output directory defaults to `ToM4AI_AAAI27/outputs`. Every resampling procedure uses a fixed seed (set at the top of each script), so reruns give identical results. `tom4ai_analyses.R` takes about 30 seconds (20,000 permutations per test); each of the others takes at most about a minute.
@@ -62,6 +63,10 @@ Both R scripts accept `--project-root PATH` and `--output-dir PATH`. The output 
 | Items failing the retention rule | 11 of 36 (95% CI 9–15 over models); by developer 9 and 10 | `tom4ai_analyses.R` (A6), `tom4ai_extra_stats.py` (E2) | both result files |
 | Overlap with items that fail in people | 4 of 5 (1.5 expected; one-sided p = .023) | `tom4ai_higgins_overlap.py` | `tom4ai_higgins_overlap_results.txt` |
 | Item examples | items 35, 2 and 10; developer gaps above 40 points on 7 of 11 failing items; item 33 | `tom4ai_item_patterns.py` | `tom4ai_item_patterns_results.txt` |
+| Answer change within platform | Azure 11.1% to 33.3%; Databricks 1.4% to 16.7% | `tom4ai_robustness_checks.py` (R1) | `tom4ai_robustness_checks_results.txt` |
+| Shared wrong words by platform | different developers, same platform 45%; different platforms 53% | `tom4ai_robustness_checks.py` (R2) | `tom4ai_robustness_checks_results.txt` |
+| Without Google and Meta (n = 19) | change 1.4% to 33.3%; stable errors 56%; shared 61%; 10 items fail, 4 of 5 repeat human failures | `tom4ai_robustness_checks.py` (R3) | `tom4ai_robustness_checks_results.txt` |
+| Archived code matches the raw file | same columns, items, word order, key, error labels; 7,552 parsable responses all JSON | `tom4ai_robustness_checks.py` (R4) | `tom4ai_robustness_checks_results.txt` |
 | Figure 1 | accuracy vs answer change, 21 models | `make_fig1_tom4ai.R` | `Fig1_rmet_tom4ai.png` |
 | Figure A1 | item accuracy in one developer vs answer change in the other | `tom4ai_analyses.R` | `FigA1_items.png` |
 
