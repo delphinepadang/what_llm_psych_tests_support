@@ -141,11 +141,11 @@ say()
 
 # ---------------------------------------------------------------- raw data (E2, E3)
 if not os.path.exists(raw_path):
-    say(f"E2/E3 skipped: raw file not found at {raw_path}.")
+    say("E2/E3 skipped: raw file not found at <project root>/Results/RMET_Results_20260912.csv.")
 else:
     import hashlib
     md5 = hashlib.md5(open(raw_path, "rb").read()).hexdigest()
-    say(f"Raw file: {raw_path} (md5 {md5})")
+    say(f"Raw file: <project root>/Results/RMET_Results_20260912.csv (md5 {md5})")
     with open(raw_path, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     nz = lambda s: (s or "").strip().lower()

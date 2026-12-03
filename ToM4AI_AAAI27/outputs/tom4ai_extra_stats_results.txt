@@ -6,7 +6,7 @@ E1  Model scores across the five runs (21 models): ICC(2,1) absolute agreement =
     Accuracy vs answer change: Spearman rho = 0.047 (bootstrap 95% CI -0.37 to 0.43); accuracy vs two-request disagreement: rho = -0.001.
     Models within one item of the adult mean: 5; their answer change ranged 1.4% to 33.3%.
 
-Raw file: /sessions/rcw-01kgqvd3s2f1uwwneacanwbz/mnt/MS_AAI_ToM/Results/RMET_Results_20260912.csv (md5 36371d4361182db76aa78fdd10dfe291)
+Raw file: <project root>/Results/RMET_Results_20260912.csv (md5 36371d4361182db76aa78fdd10dfe291)
 Models after exclusions: 21 (excluded: databricks-claude-sonnet-4); scored answers: 7552
 E2  Items failing the retention rule with all models: 11 (check: 11 expected).
     Bootstrap over models (2000 resamples): median 11 failing items, 95% interval 9 to 15.

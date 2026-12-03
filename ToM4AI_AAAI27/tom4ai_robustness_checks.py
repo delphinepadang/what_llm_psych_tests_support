@@ -14,6 +14,7 @@ Parts
   R4  Match between the archived administration code (Notebooks/LLM Benchmarks - Images.ipynb)
       and the September raw file: columns, items, word order, key, error labels; and the form of
       every parsable raw response.
+  R5  Time over which the five requests for an item were sent (from the raw timestamps).
 All analyses are exploratory and not preregistered.
 """
 import csv, json, os, re, sys
@@ -156,6 +157,17 @@ nf_ = sum(bool(fenced.match(r["raw_response"])) for r in scored)
 valid = sum(nz(r["choice"]) in [nz(o) for o in r["options"].split(",")] for r in scored)
 say(f"    scored requests: {len(scored)}; parsable (choice is one of the four words): {valid}")
 say(f"    raw response a JSON object {{\"choice\": ...}}: {nb_ + nf_} ({nb_} bare, {nf_} in a code fence)")
+
+say()
+from datetime import datetime
+import statistics
+times = defaultdict(list)
+for r in scored:
+    times[(r["model_label"], r["question_id"], r["definitions_shown"])].append(datetime.fromisoformat(r["timestamp"]))
+spans = sorted((max(v) - min(v)).total_seconds() for v in times.values())
+qs_ = statistics.quantiles(spans, n=4)
+say("R5  Time from the first to the fifth request for an item (model x item x condition cells)")
+say(f"    cells: {len(spans)}; median {statistics.median(spans):.1f} s (quartiles {qs_[0]:.1f} to {qs_[2]:.1f} s)")
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write("\n".join(lines) + "\n")

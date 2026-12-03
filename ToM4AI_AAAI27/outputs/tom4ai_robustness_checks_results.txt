@@ -30,3 +30,6 @@ R4  Archived administration code against the September raw file
     notebook N_REPEATS: 1 (raw file: 5 repeats)
     scored requests: 7560; parsable (choice is one of the four words): 7552
     raw response a JSON object {"choice": ...}: 7552 (6965 bare, 587 in a code fence)
+
+R5  Time from the first to the fifth request for an item (model x item x condition cells)
+    cells: 1512; median 14.1 s (quartiles 12.2 to 16.8 s)
